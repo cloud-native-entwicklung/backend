@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,8 +29,7 @@ public class Recipe {
   /**
    * URL of the recipe image, absolute or relative.
    */
-  @Size(max = 255)
-  @Pattern(regexp = "^(/|https?://).+")
+  @ValidUrl
   private String img;
   /**
    * The number of servings.
