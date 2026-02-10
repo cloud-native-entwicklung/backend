@@ -238,6 +238,7 @@ class RecipesResourceTests {
 
   static Stream<Arguments> invalidRecipeRequests() {
     return Stream.of(
+      // --- unknown / read-only properties ---
       Arguments.of(
         "unknown property",
         """
@@ -286,6 +287,326 @@ class RecipesResourceTests {
             "preparation": "Cook it."
           }
           """
+      ),
+      // --- Recipe: name (required, minLength 1, maxLength 100) ---
+      Arguments.of(
+        "missing name",
+        """
+          {
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "empty name",
+        """
+          {
+            "name": "",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "name too long",
+        """
+          {
+            "name": "%s",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """.formatted("A".repeat(101))
+      ),
+      // --- Recipe: img (maxLength 255, pattern ^(/|https?://).+) ---
+      Arguments.of(
+        "img invalid pattern",
+        """
+          {
+            "name": "Test Recipe",
+            "img": "not-a-valid-url",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "img too long",
+        """
+          {
+            "name": "Test Recipe",
+            "img": "/%s",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """.formatted("a".repeat(255))
+      ),
+      // --- Recipe: servings (required, minimum 1) ---
+      Arguments.of(
+        "missing servings",
+        """
+          {
+            "name": "Test Recipe",
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "servings zero",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 0,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      // --- Recipe: duration (required, minimum 1) ---
+      Arguments.of(
+        "missing duration",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "duration zero",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 0,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      // --- Recipe: difficulty (enum: easy, medium, hard) ---
+      Arguments.of(
+        "invalid difficulty",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "impossible",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      // --- Recipe: ingredients (required) ---
+      Arguments.of(
+        "missing ingredients",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      // --- Recipe: preparation (required, maxLength 2000) ---
+      Arguments.of(
+        "missing preparation",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ]
+          }
+          """
+      ),
+      Arguments.of(
+        "preparation too long",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "%s"
+          }
+          """.formatted("A".repeat(2001))
+      ),
+      // --- Ingredient: unit (required, enum) ---
+      Arguments.of(
+        "ingredient: missing unit",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "ingredient: invalid unit",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "bushels", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      // --- Ingredient: quantity (required, exclusiveMinimum 0) ---
+      Arguments.of(
+        "ingredient: missing quantity",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "ingredient: quantity zero",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "ingredient: quantity negative",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": -1, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      // --- Ingredient: name (required, minLength 1, maxLength 100) ---
+      Arguments.of(
+        "ingredient: missing name",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "ingredient: empty name",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": ""}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "ingredient: name too long",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "%s"}
+            ],
+            "preparation": "Cook it."
+          }
+          """.formatted("A".repeat(101))
       )
     );
   }
