@@ -3,8 +3,12 @@ package de.schulung.quarkus.recipes;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -230,6 +234,71 @@ class RecipesResourceTests {
       .then()
       .statusCode(200)
       .body("difficulty", is("medium"));
+  }
+
+  static Stream<Arguments> invalidRecipeRequests() {
+    return Stream.of(
+      Arguments.of(
+        "unknown property",
+        """
+          {
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it.",
+            "unknownProperty": "should not be accepted"
+          }
+          """
+      ),
+      Arguments.of(
+        "read-only id",
+        """
+          {
+            "id": "client-provided-id",
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      ),
+      Arguments.of(
+        "read-only lastEdited",
+        """
+          {
+            "id": "client-provided-id",
+            "name": "Test Recipe",
+            "servings": 4,
+            "duration": 30,
+            "difficulty": "easy",
+            "lastEdited": "2021-01-01T00:00:00Z",
+            "ingredients": [
+              {"unit": "pieces", "quantity": 2.0, "name": "Tomato"}
+            ],
+            "preparation": "Cook it."
+          }
+          """
+      )
+    );
+  }
+
+  @ParameterizedTest(name = "try to create invalid recipe - {0}")
+  @MethodSource("invalidRecipeRequests")
+  void shouldReturn400WhenCreatingRecipeWithInvalidData(String description, String json) {
+    given()
+      .contentType(ContentType.JSON)
+      .body(json)
+      .when().post("/recipes")
+      .then()
+      .statusCode(400);
   }
 
   // --- GET /recipes/{id} error cases ---

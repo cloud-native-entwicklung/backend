@@ -1,5 +1,7 @@
 package de.schulung.quarkus.recipes;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -13,6 +15,7 @@ public class Recipe {
   /**
    * The recipe ID (read-only, assigned by the server).
    */
+  @JsonProperty(access = JsonProperty.Access.READ_ONLY)
   private String id;
   /**
    * The recipe name.
@@ -29,6 +32,7 @@ public class Recipe {
   /**
    * The last edited timestamp (read-only, assigned by the server).
    */
+  @JsonProperty(access = JsonProperty.Access.READ_ONLY)
   private OffsetDateTime lastEdited;
   /**
    * Preparation time in minutes.
