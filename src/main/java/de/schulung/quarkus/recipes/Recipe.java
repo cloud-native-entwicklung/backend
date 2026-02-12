@@ -54,14 +54,13 @@ public class Recipe {
   /**
    * Difficulty level of the recipe.
    */
-  @Enumerated(EnumType.STRING)
   private Difficulty difficulty;
   /**
    * List of ingredients.
    */
   @NotNull
   @Size(max = 100)
-  @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+  @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
   @JoinColumn(name = "recipe_id")
   private List<@Valid @NotNull Ingredient> ingredients;
   /**

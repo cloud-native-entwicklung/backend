@@ -36,7 +36,6 @@ public class Ingredient {
    * The unit of the ingredient.
    */
   @NotNull
-  @Enumerated(EnumType.STRING)
   private IngredientUnit unit;
 
 }
