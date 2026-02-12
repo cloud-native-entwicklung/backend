@@ -1,5 +1,6 @@
 package de.schulung.quarkus.recipes;
 
+import io.quarkus.arc.properties.IfBuildProperty;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Typed;
 import jakarta.transaction.Transactional;
@@ -8,6 +9,11 @@ import lombok.RequiredArgsConstructor;
 import java.util.Optional;
 import java.util.stream.Stream;
 
+@IfBuildProperty(
+  name = "quarkus.hibernate-orm.active",
+  stringValue = "true",
+  enableIfMissing = true
+)
 @ApplicationScoped
 @Typed(RecipesDao.class)
 @RequiredArgsConstructor
