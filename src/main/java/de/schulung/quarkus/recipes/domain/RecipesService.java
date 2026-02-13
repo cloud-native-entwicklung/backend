@@ -1,8 +1,11 @@
 package de.schulung.quarkus.recipes.domain;
 
+import de.schulung.quarkus.recipes.domain.events.RecipeCreatedEvent;
+import de.schulung.quarkus.recipes.domain.events.RecipeEvent;
 import de.schulung.quarkus.recipes.domain.model.Difficulty;
 import de.schulung.quarkus.recipes.domain.model.Recipe;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.event.Event;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -15,6 +18,7 @@ import java.util.stream.Stream;
 public class RecipesService {
 
   private final RecipesDao dao;
+  private final Event<RecipeEvent> eventPublisher;
 
   public Stream<Recipe> findAll() {
     return dao.findAll();
@@ -39,5 +43,7 @@ public class RecipesService {
     }
 
     dao.save(recipe);
+
+    eventPublisher.fire(new RecipeCreatedEvent(recipe));
   }
 }
