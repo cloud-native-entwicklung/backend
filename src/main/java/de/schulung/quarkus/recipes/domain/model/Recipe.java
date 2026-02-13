@@ -1,6 +1,7 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.domain.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import de.schulung.quarkus.recipes.shared.validation.ValidUrl;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;

@@ -1,4 +1,4 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.domain.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;

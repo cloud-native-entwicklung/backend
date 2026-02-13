@@ -1,4 +1,4 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.boundary;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;

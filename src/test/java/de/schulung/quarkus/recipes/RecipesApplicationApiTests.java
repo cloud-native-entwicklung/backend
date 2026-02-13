@@ -17,7 +17,7 @@ import static org.hamcrest.Matchers.*;
 
 @QuarkusTest
 @TestTransaction
-class RecipesResourceTests {
+class RecipesApplicationApiTests {
 
   // --- Content Negotiation ---
 

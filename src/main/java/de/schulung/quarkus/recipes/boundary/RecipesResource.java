@@ -1,5 +1,7 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.boundary;
 
+import de.schulung.quarkus.recipes.domain.RecipesService;
+import de.schulung.quarkus.recipes.domain.model.Recipe;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;

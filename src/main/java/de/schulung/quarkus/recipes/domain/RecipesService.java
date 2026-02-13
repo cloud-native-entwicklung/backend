@@ -1,5 +1,7 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.domain;
 
+import de.schulung.quarkus.recipes.domain.model.Difficulty;
+import de.schulung.quarkus.recipes.domain.model.Recipe;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

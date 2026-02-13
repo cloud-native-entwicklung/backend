@@ -1,5 +1,6 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.domain;
 
+import de.schulung.quarkus.recipes.domain.model.Recipe;
 import io.quarkus.test.TestTransaction;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;

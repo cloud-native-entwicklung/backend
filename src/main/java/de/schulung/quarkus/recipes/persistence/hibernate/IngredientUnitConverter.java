@@ -1,5 +1,6 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.persistence.hibernate;
 
+import de.schulung.quarkus.recipes.domain.model.IngredientUnit;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
