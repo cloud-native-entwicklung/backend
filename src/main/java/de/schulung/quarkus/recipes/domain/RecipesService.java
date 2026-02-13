@@ -1,13 +1,14 @@
 package de.schulung.quarkus.recipes.domain;
 
 import de.schulung.quarkus.recipes.domain.events.RecipeCreatedEvent;
-import de.schulung.quarkus.recipes.domain.events.RecipeEvent;
 import de.schulung.quarkus.recipes.domain.model.Difficulty;
 import de.schulung.quarkus.recipes.domain.model.Recipe;
+import de.schulung.quarkus.recipes.shared.interceptors.FireEvent;
+import de.schulung.quarkus.recipes.shared.interceptors.LogPerformance;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.enterprise.event.Event;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.jboss.logging.Logger;
 
 import java.time.OffsetDateTime;
 import java.util.Optional;
@@ -18,8 +19,8 @@ import java.util.stream.Stream;
 public class RecipesService {
 
   private final RecipesDao dao;
-  private final Event<RecipeEvent> eventPublisher;
 
+  @LogPerformance(Logger.Level.DEBUG)
   public Stream<Recipe> findAll() {
     return dao.findAll();
   }
@@ -28,6 +29,8 @@ public class RecipesService {
     return dao.findById(id);
   }
 
+  @LogPerformance(Logger.Level.DEBUG)
+  @FireEvent(RecipeCreatedEvent.class)
   public void create(
     @Valid
     Recipe recipe
@@ -44,6 +47,5 @@ public class RecipesService {
 
     dao.save(recipe);
 
-    eventPublisher.fire(new RecipeCreatedEvent(recipe));
   }
 }
