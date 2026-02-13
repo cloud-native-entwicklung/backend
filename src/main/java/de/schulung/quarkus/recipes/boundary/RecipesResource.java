@@ -1,7 +1,8 @@
 package de.schulung.quarkus.recipes.boundary;
 
+import de.schulung.quarkus.recipes.boundary.mappers.RecipeDtoMapper;
+import de.schulung.quarkus.recipes.boundary.model.RecipeDto;
 import de.schulung.quarkus.recipes.domain.RecipesService;
-import de.schulung.quarkus.recipes.domain.model.Recipe;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
@@ -19,41 +20,44 @@ import java.util.Collection;
 public class RecipesResource {
 
   private final RecipesService service;
+  private final RecipeDtoMapper mapper;
 
   @GET
-  public Collection<Recipe> getAllRecipes() {
+  public Collection<RecipeDto> getAllRecipes() {
     return service
       .findAll()
+      .map(mapper::map)
       .toList();
   }
 
   @POST
   public Response createRecipe(
     @Valid
-    Recipe recipe,
+    RecipeDto recipeDto,
     @Context
     UriInfo uriInfo
   ) {
-    service.
-      create(recipe);
+    var recipe = mapper.map(recipeDto);
+    service.create(recipe);
     final var location = uriInfo
       .getAbsolutePathBuilder()
       .path(recipe.getId())
       .build();
     return Response
       .created(location)
-      .entity(recipe)
+      .entity(mapper.map(recipe))
       .build();
   }
 
   @GET
   @Path("/{id}")
-  public Recipe getRecipe(
+  public RecipeDto getRecipe(
     @PathParam("id")
     String id
   ) {
     return service
       .findById(id)
+      .map(mapper::map)
       .orElseThrow(NotFoundException::new);
   }
 }

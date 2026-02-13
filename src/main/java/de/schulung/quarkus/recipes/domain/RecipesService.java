@@ -35,7 +35,7 @@ public class RecipesService {
     }
 
     if (null == recipe.getDifficulty()) {
-      recipe.setDifficulty(Difficulty.medium);
+      recipe.setDifficulty(Difficulty.MEDIUM);
     }
 
     dao.save(recipe);

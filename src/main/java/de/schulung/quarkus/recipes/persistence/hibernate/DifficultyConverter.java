@@ -13,9 +13,9 @@ public class DifficultyConverter implements AttributeConverter<Difficulty, Strin
       return null;
     }
     return switch (attribute) {
-      case easy -> "easy";
-      case medium -> "medium";
-      case hard -> "hard";
+      case EASY -> "easy";
+      case MEDIUM -> "medium";
+      case HARD -> "hard";
     };
   }
 
@@ -25,9 +25,9 @@ public class DifficultyConverter implements AttributeConverter<Difficulty, Strin
       return null;
     }
     return switch (dbData) {
-      case "easy" -> Difficulty.easy;
-      case "medium" -> Difficulty.medium;
-      case "hard" -> Difficulty.hard;
+      case "easy" -> Difficulty.EASY;
+      case "medium" -> Difficulty.MEDIUM;
+      case "hard" -> Difficulty.HARD;
       default -> throw new IllegalArgumentException("Unknown difficulty: " + dbData);
     };
   }
