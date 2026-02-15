@@ -1,0 +1,22 @@
+package de.schulung.quarkus.recipes;
+
+/**
+ * Difficulty level of the recipe, reflecting required cooking skills.
+ */
+public enum Difficulty {
+  /**
+   * Basic skills: Simple techniques, few ingredients, and minimal preparation time.
+   * Suitable for beginners.
+   */
+  easy,
+  /**
+   * Intermediate skills: Requires some experience, handling of more complex techniques
+   * or timing, and a variety of ingredients.
+   */
+  medium,
+  /**
+   * Advanced skills: Demanding recipes requiring precise techniques, advanced equipment,
+   * or extensive preparation and timing.
+   */
+  hard
+}
