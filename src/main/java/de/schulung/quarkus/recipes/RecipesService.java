@@ -1,7 +1,6 @@
 package de.schulung.quarkus.recipes;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -13,20 +12,16 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor
 public class RecipesService {
 
-  private final RecipesRepository repository;
+  private final RecipesDao dao;
 
   public Stream<Recipe> findAll() {
-    return repository
-      .listAll()
-      .stream();
+    return dao.findAll();
   }
 
   public Optional<Recipe> findById(String id) {
-    return repository
-      .findByIdOptional(id);
+    return dao.findById(id);
   }
 
-  @Transactional
   public void create(
     @Valid
     Recipe recipe
@@ -41,6 +36,6 @@ public class RecipesService {
       recipe.setDifficulty(Difficulty.medium);
     }
 
-    repository.persist(recipe);
+    dao.save(recipe);
   }
 }
