@@ -13,23 +13,23 @@ public class IngredientUnitConverter implements AttributeConverter<IngredientUni
       return null;
     }
     return switch (attribute) {
-      case pieces -> "pieces";
-      case grams -> "grams";
-      case kilograms -> "kilograms";
-      case milliliters -> "milliliters";
-      case liters -> "liters";
-      case teaspoons -> "teaspoons";
-      case tablespoons -> "tablespoons";
-      case cups -> "cups";
-      case cloves -> "cloves";
-      case pinches -> "pinches";
-      case packages -> "packages";
-      case cans -> "cans";
-      case bottles -> "bottles";
-      case slices -> "slices";
-      case sprigs -> "sprigs";
-      case stalks -> "stalks";
-      case cubes -> "cubes";
+      case PIECES -> "pieces";
+      case GRAMS -> "grams";
+      case KILOGRAMS -> "kilograms";
+      case MILLILITERS -> "milliliters";
+      case LITERS -> "liters";
+      case TEASPOONS -> "teaspoons";
+      case TABLESPOONS -> "tablespoons";
+      case CUPS -> "cups";
+      case CLOVES -> "cloves";
+      case PINCHES -> "pinches";
+      case PACKAGES -> "packages";
+      case CANS -> "cans";
+      case BOTTLES -> "bottles";
+      case SLICES -> "slices";
+      case SPRIGS -> "sprigs";
+      case STALKS -> "stalks";
+      case CUBES -> "cubes";
     };
   }
 
@@ -39,23 +39,23 @@ public class IngredientUnitConverter implements AttributeConverter<IngredientUni
       return null;
     }
     return switch (dbData) {
-      case "pieces" -> IngredientUnit.pieces;
-      case "grams" -> IngredientUnit.grams;
-      case "kilograms" -> IngredientUnit.kilograms;
-      case "milliliters" -> IngredientUnit.milliliters;
-      case "liters" -> IngredientUnit.liters;
-      case "teaspoons" -> IngredientUnit.teaspoons;
-      case "tablespoons" -> IngredientUnit.tablespoons;
-      case "cups" -> IngredientUnit.cups;
-      case "cloves" -> IngredientUnit.cloves;
-      case "pinches" -> IngredientUnit.pinches;
-      case "packages" -> IngredientUnit.packages;
-      case "cans" -> IngredientUnit.cans;
-      case "bottles" -> IngredientUnit.bottles;
-      case "slices" -> IngredientUnit.slices;
-      case "sprigs" -> IngredientUnit.sprigs;
-      case "stalks" -> IngredientUnit.stalks;
-      case "cubes" -> IngredientUnit.cubes;
+      case "pieces" -> IngredientUnit.PIECES;
+      case "grams" -> IngredientUnit.GRAMS;
+      case "kilograms" -> IngredientUnit.KILOGRAMS;
+      case "milliliters" -> IngredientUnit.MILLILITERS;
+      case "liters" -> IngredientUnit.LITERS;
+      case "teaspoons" -> IngredientUnit.TEASPOONS;
+      case "tablespoons" -> IngredientUnit.TABLESPOONS;
+      case "cups" -> IngredientUnit.CUPS;
+      case "cloves" -> IngredientUnit.CLOVES;
+      case "pinches" -> IngredientUnit.PINCHES;
+      case "packages" -> IngredientUnit.PACKAGES;
+      case "cans" -> IngredientUnit.CANS;
+      case "bottles" -> IngredientUnit.BOTTLES;
+      case "slices" -> IngredientUnit.SLICES;
+      case "sprigs" -> IngredientUnit.SPRIGS;
+      case "stalks" -> IngredientUnit.STALKS;
+      case "cubes" -> IngredientUnit.CUBES;
       default -> throw new IllegalArgumentException("Unknown ingredient unit: " + dbData);
     };
   }

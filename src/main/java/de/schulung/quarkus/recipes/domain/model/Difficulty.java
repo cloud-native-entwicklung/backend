@@ -8,15 +8,15 @@ public enum Difficulty {
    * Basic skills: Simple techniques, few ingredients, and minimal preparation time.
    * Suitable for beginners.
    */
-  easy,
+  EASY,
   /**
    * Intermediate skills: Requires some experience, handling of more complex techniques
    * or timing, and a variety of ingredients.
    */
-  medium,
+  MEDIUM,
   /**
    * Advanced skills: Demanding recipes requiring precise techniques, advanced equipment,
    * or extensive preparation and timing.
    */
-  hard
+  HARD
 }

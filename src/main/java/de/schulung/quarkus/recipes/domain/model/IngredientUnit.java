@@ -7,69 +7,69 @@ public enum IngredientUnit {
   /**
    * Generic unit for items like eggs or tomatoes.
    */
-  pieces,
+  PIECES,
   /**
    * Weight in grams (g).
    */
-  grams,
+  GRAMS,
   /**
    * Weight in kilograms (kg).
    */
-  kilograms,
+  KILOGRAMS,
   /**
    * Volume in milliliters (ml).
    */
-  milliliters,
+  MILLILITERS,
   /**
    * Volume in liters (l).
    */
-  liters,
+  LITERS,
   /**
    * Small spoon (TL/Teelöffel).
    */
-  teaspoons,
+  TEASPOONS,
   /**
    * Large spoon (EL/Esslöffel).
    */
-  tablespoons,
+  TABLESPOONS,
   /**
    * Standard cup volume.
    */
-  cups,
+  CUPS,
   /**
    * For garlic cloves.
    */
-  cloves,
+  CLOVES,
   /**
    * Very small amount (Prise).
    */
-  pinches,
+  PINCHES,
   /**
    * For pre-packaged items like baking powder.
    */
-  packages,
+  PACKAGES,
   /**
    * For canned goods.
    */
-  cans,
+  CANS,
   /**
    * For bottled liquids.
    */
-  bottles,
+  BOTTLES,
   /**
    * For items like bread or ham.
    */
-  slices,
+  SLICES,
   /**
    * For herbs like rosemary.
    */
-  sprigs,
+  SPRIGS,
   /**
    * For items like celery.
    */
-  stalks,
+  STALKS,
   /**
    * For items in cube form, e.g., fresh yeast or bouillon cubes.
    */
-  cubes
+  CUBES
 }
