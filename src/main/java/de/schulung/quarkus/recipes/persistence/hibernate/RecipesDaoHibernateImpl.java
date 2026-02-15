@@ -1,5 +1,7 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.persistence.hibernate;
 
+import de.schulung.quarkus.recipes.domain.RecipesDao;
+import de.schulung.quarkus.recipes.domain.model.Recipe;
 import io.quarkus.arc.properties.IfBuildProperty;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Typed;

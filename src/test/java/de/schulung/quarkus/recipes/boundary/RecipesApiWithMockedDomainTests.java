@@ -1,5 +1,7 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.boundary;
 
+import de.schulung.quarkus.recipes.domain.RecipesService;
+import de.schulung.quarkus.recipes.domain.model.Recipe;
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
@@ -12,7 +14,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @QuarkusTest
-public class RecipesResourceWithMockedServiceTests {
+public class RecipesApiWithMockedDomainTests {
 
   @InjectMock
   RecipesService service;

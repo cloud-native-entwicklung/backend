@@ -1,4 +1,4 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.domain.model;
 
 /**
  * Difficulty level of the recipe, reflecting required cooking skills.

@@ -1,4 +1,6 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.domain;
+
+import de.schulung.quarkus.recipes.domain.model.Recipe;
 
 import java.util.Optional;
 import java.util.stream.Stream;

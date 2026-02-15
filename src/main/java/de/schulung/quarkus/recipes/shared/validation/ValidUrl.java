@@ -1,4 +1,4 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.shared.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
@@ -24,7 +24,7 @@ import java.lang.annotation.*;
 @ReportAsSingleViolation
 public @interface ValidUrl {
 
-  String message() default "must be a valid image URL (absolute or starting with /) with at most 255 characters";
+  String message() default "must be a valid URL (absolute or starting with /) with at most 255 characters";
 
   Class<?>[] groups() default {};
 

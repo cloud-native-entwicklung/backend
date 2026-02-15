@@ -1,5 +1,7 @@
-package de.schulung.quarkus.recipes;
+package de.schulung.quarkus.recipes.persistence.inmemory;
 
+import de.schulung.quarkus.recipes.domain.RecipesDao;
+import de.schulung.quarkus.recipes.domain.model.Recipe;
 import io.quarkus.arc.DefaultBean;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Typed;
