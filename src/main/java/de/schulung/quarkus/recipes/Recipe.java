@@ -1,6 +1,7 @@
 package de.schulung.quarkus.recipes;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -11,6 +12,8 @@ import lombok.Setter;
 import java.time.OffsetDateTime;
 import java.util.List;
 
+@Entity(name = "Recipe")
+@Table(name = "recipes")
 @Getter
 @Setter
 public class Recipe {
@@ -18,6 +21,8 @@ public class Recipe {
   /**
    * The recipe ID (read-only, assigned by the server).
    */
+  @Id
+  @GeneratedValue(strategy = GenerationType.UUID)
   @JsonProperty(access = JsonProperty.Access.READ_ONLY)
   private String id;
   /**
@@ -49,18 +54,22 @@ public class Recipe {
   /**
    * Difficulty level of the recipe.
    */
+  @Enumerated(EnumType.STRING)
   private Difficulty difficulty;
   /**
    * List of ingredients.
    */
   @NotNull
   @Size(max = 100)
+  @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+  @JoinColumn(name = "recipe_id")
   private List<@Valid @NotNull Ingredient> ingredients;
   /**
    * Preparation instructions.
    */
   @NotNull
   @Size(max = 2000)
+  @Column(length = 2000)
   private String preparation;
 
 }

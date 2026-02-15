@@ -1,38 +1,36 @@
 package de.schulung.quarkus.recipes;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 import java.time.OffsetDateTime;
-import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
 @ApplicationScoped
+@RequiredArgsConstructor
 public class RecipesService {
 
-  private final Map<String, Recipe> recipes = new ConcurrentHashMap<>();
+  private final RecipesRepository repository;
 
   public Stream<Recipe> findAll() {
-    return recipes
-      .values()
+    return repository
+      .listAll()
       .stream();
   }
 
   public Optional<Recipe> findById(String id) {
-    return Optional
-      .ofNullable(recipes.get(id));
+    return repository
+      .findByIdOptional(id);
   }
 
+  @Transactional
   public void create(
     @Valid
     Recipe recipe
   ) {
-
-    final var id = UUID.randomUUID().toString();
-    recipe.setId(id);
     recipe.setLastEdited(OffsetDateTime.now());
 
     if (null == recipe.getImg()) {
@@ -43,6 +41,6 @@ public class RecipesService {
       recipe.setDifficulty(Difficulty.medium);
     }
 
-    recipes.put(id, recipe);
+    repository.persist(recipe);
   }
 }
