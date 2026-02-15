@@ -61,7 +61,7 @@ public @interface CaptureOutput {
       return output.get();
     }
   }
-  
+
   class OutputCaptureExtension
     implements BeforeEachCallback, AfterEachCallback, ParameterResolver {
 
